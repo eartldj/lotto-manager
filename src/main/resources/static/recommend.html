@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>번호 추천 · Lotto Manager</title>
+  <link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+  <div id="site-nav"></div>
+
+  <main class="mx-auto max-w-5xl space-y-6 p-6">
+    <section class="card space-y-4 p-6">
+      <div>
+        <h1 class="card-title text-lg">다음 회차 번호 추천</h1>
+        <p class="card-description">과거 통계를 바탕으로 번호를 만듭니다. 로또는 독립 시행이며, 추천 번호는 당첨을 보장하지 않습니다.</p>
+      </div>
+      <form id="rec-form" class="grid gap-4 sm:grid-cols-2" novalidate>
+        <label class="space-y-1 text-sm">
+          <span class="font-medium">전략</span>
+          <select id="rec-strategy" class="input">
+            <option value="FREQUENCY">빈도형 (많이 나온 번호 우선)</option>
+            <option value="COLD">미출현형 (오래 안 나온 번호 우선)</option>
+            <option value="BALANCED">균형형 (빈도·미출현 + 홀짝·합계 규칙)</option>
+          </select>
+        </label>
+        <label class="space-y-1 text-sm">
+          <span class="font-medium">게임 수 (1~5)</span>
+          <input id="rec-count" class="input" type="number" min="1" max="5" value="5" required>
+        </label>
+        <label class="space-y-1 text-sm">
+          <span class="font-medium">대상 회차 (비우면 다음 회차)</span>
+          <input id="rec-target" class="input" type="number" min="1">
+        </label>
+        <label class="space-y-1 text-sm">
+          <span class="font-medium">시드 (선택, 같은 값이면 같은 번호)</span>
+          <input id="rec-seed" class="input" type="number">
+        </label>
+        <div class="flex items-end gap-2">
+          <button type="submit" class="btn btn-primary">추천 받기</button>
+        </div>
+      </form>
+      <p id="rec-message" class="hidden text-sm"></p>
+    </section>
+
+    <section id="rec-result" class="card hidden space-y-4 p-6">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="card-title text-lg">추천 결과</h2>
+          <p id="rec-meta" class="card-description"></p>
+        </div>
+        <button id="rec-buy" type="button" class="btn btn-primary">이 번호로 구매 등록</button>
+      </div>
+      <div id="rec-games" class="space-y-3"></div>
+      <p id="rec-buy-message" class="hidden text-sm"></p>
+    </section>
+
+    <section class="card space-y-4 p-6">
+      <div class="flex flex-wrap items-end justify-between gap-3">
+        <div>
+          <h2 class="card-title text-lg">회차별 추천 이력</h2>
+          <p class="card-description">대상 회차 번호로 저장된 추천 게임을 봅니다.</p>
+        </div>
+        <div class="flex items-end gap-2">
+          <input id="hist-target" class="input w-32" type="number" min="1" placeholder="회차 번호">
+          <button id="hist-load" type="button" class="btn btn-outline">조회</button>
+        </div>
+      </div>
+      <p id="hist-message" class="hidden text-sm"></p>
+      <div id="hist-list" class="space-y-3"></div>
+    </section>
+
+    <section class="card space-y-4 p-6">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="card-title text-lg">전략별 적중 성과</h2>
+          <p class="card-description">대상 회차가 등록되어 판정된 추천 게임만 집계합니다.</p>
+        </div>
+        <button id="perf-load" type="button" class="btn btn-outline">새로고침</button>
+      </div>
+      <p id="perf-message" class="hidden text-sm"></p>
+      <div class="overflow-x-auto">
+        <table class="w-full text-sm">
+          <thead class="text-left text-muted-foreground">
+            <tr class="border-b">
+              <th class="py-2 pr-3 font-medium">전략</th>
+              <th class="py-2 pr-3 font-medium">판정 게임 수</th>
+              <th class="py-2 pr-3 font-medium">1등</th>
+              <th class="py-2 pr-3 font-medium">2등</th>
+              <th class="py-2 pr-3 font-medium">3등</th>
+              <th class="py-2 pr-3 font-medium">4등</th>
+              <th class="py-2 pr-3 font-medium">5등</th>
+              <th class="py-2 font-medium">낙첨</th>
+            </tr>
+          </thead>
+          <tbody id="perf-rows"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="/webjars/jquery/3.7.1/jquery.min.js"></script>
+  <script src="/js/common.js"></script>
+  <script src="/js/recommend.js"></script>
+</body>
+</html>

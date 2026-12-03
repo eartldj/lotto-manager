@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>회차 관리 · Lotto Manager</title>
+  <link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+  <div id="site-nav"></div>
+
+  <main class="mx-auto max-w-5xl space-y-6 p-6">
+    <section class="card space-y-4 p-6">
+      <div>
+        <h1 class="card-title text-lg">회차 등록 · 수정</h1>
+        <p class="card-description">번호 6개는 공백이나 쉼표로 구분해 입력합니다. 저장하면 해당 회차의 구매 번호가 자동으로 다시 판정됩니다.</p>
+      </div>
+      <form id="draw-form" class="grid gap-4 sm:grid-cols-2" novalidate>
+        <label class="space-y-1 text-sm">
+          <span class="font-medium">회차 번호</span>
+          <input id="draw-no" class="input" type="number" min="1" required>
+        </label>
+        <label class="space-y-1 text-sm">
+          <span class="font-medium">추첨일</span>
+          <input id="draw-date" class="input" type="date" required>
+        </label>
+        <label class="space-y-1 text-sm sm:col-span-2">
+          <span class="font-medium">당첨 번호 (6개)</span>
+          <input id="draw-numbers" class="input" type="text" placeholder="예: 1 8 14 21 33 45" required>
+        </label>
+        <label class="space-y-1 text-sm">
+          <span class="font-medium">보너스 번호</span>
+          <input id="draw-bonus" class="input" type="number" min="1" max="45" required>
+        </label>
+        <label class="space-y-1 text-sm">
+          <span class="font-medium">1등 당첨금 (선택, 원)</span>
+          <input id="draw-prize" class="input" type="number" min="0">
+        </label>
+        <label class="space-y-1 text-sm">
+          <span class="font-medium">1등 당첨자 수 (선택)</span>
+          <input id="draw-winners" class="input" type="number" min="0">
+        </label>
+        <div class="flex items-end gap-2">
+          <button id="draw-submit" type="submit" class="btn btn-primary">등록</button>
+          <button id="draw-reset" type="button" class="btn btn-outline">입력 초기화</button>
+        </div>
+      </form>
+      <p id="draw-message" class="hidden text-sm"></p>
+    </section>
+
+    <section class="card space-y-4 p-6">
+      <div>
+        <h2 class="card-title text-lg">CSV 가져오기</h2>
+        <p class="card-description">열 순서: 회차,날짜(yyyy-MM-dd),n1,n2,n3,n4,n5,n6,보너스,1등 당첨금(선택),1등 당첨자 수(선택). 한 행이라도 틀리면 전체를 가져오지 않습니다.</p>
+      </div>
+      <div class="flex flex-wrap items-center gap-3">
+        <input id="csv-file" class="text-sm" type="file" accept=".csv,text/csv">
+        <button id="csv-import" type="button" class="btn btn-outline">가져오기</button>
+      </div>
+      <p id="csv-message" class="hidden text-sm"></p>
+    </section>
+
+    <section class="card space-y-4 p-6">
+      <h2 class="card-title text-lg">회차 목록</h2>
+      <div class="overflow-x-auto">
+        <table class="w-full text-sm">
+          <thead class="text-left text-muted-foreground">
+            <tr class="border-b">
+              <th class="py-2 pr-3 font-medium">회차</th>
+              <th class="py-2 pr-3 font-medium">추첨일</th>
+              <th class="py-2 pr-3 font-medium">당첨 번호</th>
+              <th class="py-2 pr-3 font-medium">보너스</th>
+              <th class="py-2 pr-3 font-medium">1등 당첨금</th>
+              <th class="py-2 pr-3 font-medium">1등 당첨자</th>
+              <th class="py-2 font-medium">관리</th>
+            </tr>
+          </thead>
+          <tbody id="draw-rows"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="/webjars/jquery/3.7.1/jquery.min.js"></script>
+  <script src="/js/common.js"></script>
+  <script src="/js/draws.js"></script>
+</body>
+</html>

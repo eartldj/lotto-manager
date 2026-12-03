@@ -1,0 +1,12 @@
+spring:
+  datasource:
+    # Oracle 호환 모드의 인메모리 H2 (테스트 전용)
+    url: jdbc:h2:mem:lotto;MODE=Oracle;DB_CLOSE_DELAY=-1
+    username: sa
+    password:
+
+app:
+  auth:
+    # 테스트 전용 계정 (운영 값이 아님)
+    username: test-admin
+    password: test-password-1234

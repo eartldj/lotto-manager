@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+    "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.starter.lotto.result.ResultMapper">
+
+  <resultMap id="rankCountRowMap" type="com.starter.lotto.result.RankCountRow">
+    <constructor>
+      <arg column="prize_rank" javaType="_int"/>
+      <arg column="cnt" javaType="_long"/>
+    </constructor>
+  </resultMap>
+
+  <delete id="deleteByDrawNo">
+    DELETE FROM lotto_result WHERE draw_no = #{drawNo}
+  </delete>
+
+  <insert id="insert" parameterType="com.starter.lotto.result.ResultRow">
+    INSERT INTO lotto_result (line_id, draw_no, match_count, bonus_matched, prize_rank)
+    VALUES (#{lineId}, #{drawNo}, #{matchCount}, #{bonusMatched}, #{prizeRank})
+  </insert>
+
+  <select id="countByRank" resultMap="rankCountRowMap">
+    SELECT prize_rank, COUNT(*) AS cnt
+      FROM lotto_result
+     WHERE draw_no = #{drawNo}
+     GROUP BY prize_rank
+  </select>
+</mapper>

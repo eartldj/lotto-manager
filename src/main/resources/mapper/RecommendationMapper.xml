@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+    "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.starter.lotto.recommend.RecommendationMapper">
+
+  <resultMap id="recommendationRowMap" type="com.starter.lotto.recommend.RecommendationRow">
+    <constructor>
+      <arg column="id" javaType="java.lang.Long"/>
+      <arg column="target_draw_no" javaType="_int"/>
+      <arg column="strategy" javaType="java.lang.String"/>
+      <arg column="n1" javaType="_int"/>
+      <arg column="n2" javaType="_int"/>
+      <arg column="n3" javaType="_int"/>
+      <arg column="n4" javaType="_int"/>
+      <arg column="n5" javaType="_int"/>
+      <arg column="n6" javaType="_int"/>
+    </constructor>
+  </resultMap>
+
+  <!-- id 는 DB 자동 증가값을 쓰므로 INSERT 목록에서 뺀다 -->
+  <insert id="insert" parameterType="com.starter.lotto.recommend.RecommendationRow">
+    INSERT INTO lotto_recommendation (target_draw_no, strategy, n1, n2, n3, n4, n5, n6)
+    VALUES (#{targetDrawNo}, #{strategy}, #{n1}, #{n2}, #{n3}, #{n4}, #{n5}, #{n6})
+  </insert>
+
+  <select id="findByTargetDrawNo" resultMap="recommendationRowMap">
+    SELECT id, target_draw_no, strategy, n1, n2, n3, n4, n5, n6
+      FROM lotto_recommendation
+     WHERE target_draw_no = #{targetDrawNo}
+     ORDER BY id
+  </select>
+
+  <select id="findAll" resultMap="recommendationRowMap">
+    SELECT id, target_draw_no, strategy, n1, n2, n3, n4, n5, n6
+      FROM lotto_recommendation
+     ORDER BY id
+  </select>
+</mapper>

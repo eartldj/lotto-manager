@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+    "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.starter.lotto.ticket.TicketMapper">
+
+  <resultMap id="ticketRowMap" type="com.starter.lotto.ticket.TicketRow">
+    <id property="id" column="id"/>
+    <result property="drawNo" column="draw_no"/>
+    <result property="sourceType" column="source_type"/>
+    <result property="purchaseDate" column="purchase_date"/>
+    <result property="amount" column="amount"/>
+  </resultMap>
+
+  <resultMap id="ticketLineRowMap" type="com.starter.lotto.ticket.TicketLineRow">
+    <constructor>
+      <arg column="ticket_id" javaType="_long"/>
+      <arg column="source_type" javaType="java.lang.String"/>
+      <arg column="purchase_date" javaType="java.time.LocalDate"/>
+      <arg column="amount" javaType="_int"/>
+      <arg column="draw_no" javaType="_int"/>
+      <arg column="line_id" javaType="_long"/>
+      <arg column="line_no" javaType="_int"/>
+      <arg column="n1" javaType="_int"/>
+      <arg column="n2" javaType="_int"/>
+      <arg column="n3" javaType="_int"/>
+      <arg column="n4" javaType="_int"/>
+      <arg column="n5" javaType="_int"/>
+      <arg column="n6" javaType="_int"/>
+      <arg column="prize_rank" javaType="java.lang.Integer"/>
+    </constructor>
+  </resultMap>
+
+  <insert id="insertTicket" parameterType="com.starter.lotto.ticket.TicketRow"
+          useGeneratedKeys="true" keyProperty="id" keyColumn="id">
+    INSERT INTO lotto_ticket (draw_no, source_type, purchase_date, amount)
+    VALUES (#{drawNo}, #{sourceType}, #{purchaseDate}, #{amount})
+  </insert>
+
+  <insert id="insertLine" parameterType="com.starter.lotto.ticket.LineRow">
+    INSERT INTO lotto_ticket_line (ticket_id, line_no, n1, n2, n3, n4, n5, n6)
+    VALUES (#{ticketId}, #{lineNo}, #{n1}, #{n2}, #{n3}, #{n4}, #{n5}, #{n6})
+  </insert>
+
+  <select id="findTicketById" resultMap="ticketRowMap">
+    SELECT id, draw_no, source_type, purchase_date, amount
+      FROM lotto_ticket
+     WHERE id = #{id}
+  </select>
+
+  <select id="findLinesByDrawNo" resultMap="ticketLineRowMap">
+    SELECT t.id AS ticket_id, t.source_type, t.purchase_date, t.amount, t.draw_no,
+           l.id AS line_id, l.line_no, l.n1, l.n2, l.n3, l.n4, l.n5, l.n6,
+           r.prize_rank
+      FROM lotto_ticket t
+      JOIN lotto_ticket_line l ON l.ticket_id = t.id
+      LEFT JOIN lotto_result r ON r.line_id = l.id
+     WHERE t.draw_no = #{drawNo}
+     ORDER BY t.id, l.line_no
+  </select>
+
+  <delete id="deleteTicket">
+    DELETE FROM lotto_ticket WHERE id = #{id}
+  </delete>
+
+  <select id="sumAmountByDrawNo" resultType="long">
+    SELECT COALESCE(SUM(amount), 0) FROM lotto_ticket WHERE draw_no = #{drawNo}
+  </select>
+</mapper>

@@ -1,0 +1,27 @@
+spring:
+  application:
+    name: lotto-manager
+  datasource:
+    # 접속 정보는 모두 환경변수로 주입 (코드·설정에 하드코딩 금지)
+    url: ${DB_URL:jdbc:oracle:thin:@localhost:1521/FREEPDB1}
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
+
+mybatis:
+  mapper-locations: classpath:mapper/*.xml
+  configuration:
+    map-underscore-to-camel-case: true
+
+server:
+  port: ${SERVER_PORT:8080}
+
+app:
+  auth:
+    # 단일 사용자 계정. 값이 없으면 기동이 실패한다 (기본값 없음, 비밀번호는 12자 이상)
+    username: ${APP_ADMIN_USERNAME}
+    password: ${APP_ADMIN_PASSWORD}
+
+logging:
+  # 모든 로그 줄에 traceId를 붙인다 (TraceIdFilter가 MDC에 넣는 값)
+  pattern:
+    level: "%5p [%X{traceId:-NONE}]"

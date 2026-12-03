@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>로그인 · Lotto Manager</title>
+  <link rel="stylesheet" href="/css/app.css">
+</head>
+<body class="flex min-h-screen items-center justify-center p-6">
+  <main class="card w-full max-w-sm space-y-5 p-6">
+    <div>
+      <h1 class="card-title text-lg">Lotto Manager 로그인</h1>
+      <p class="card-description">등록된 계정으로 로그인하세요.</p>
+    </div>
+    <form id="login-form" class="space-y-4" novalidate>
+      <label class="block space-y-1 text-sm">
+        <span class="font-medium">아이디</span>
+        <input id="login-username" class="input" name="username" type="text" autocomplete="username" required>
+      </label>
+      <label class="block space-y-1 text-sm">
+        <span class="font-medium">비밀번호</span>
+        <input id="login-password" class="input" name="password" type="password" autocomplete="current-password" required>
+      </label>
+      <button type="submit" class="btn btn-primary w-full">로그인</button>
+    </form>
+    <p id="login-message" class="hidden text-sm"></p>
+  </main>
+
+  <script src="/webjars/jquery/3.7.1/jquery.min.js"></script>
+  <script src="/js/common.js"></script>
+  <script src="/js/login.js"></script>
+</body>
+</html>

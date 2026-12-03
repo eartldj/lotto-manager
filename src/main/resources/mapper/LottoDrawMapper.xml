@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+    "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.starter.lotto.draw.LottoDrawMapper">
+
+  <resultMap id="lottoDrawRowMap" type="com.starter.lotto.draw.LottoDrawRow">
+    <constructor>
+      <!-- 기본형(int) 생성자 인자는 MyBatis 별칭 _int 로 지정해야 Integer와 구분된다 -->
+      <arg column="draw_no" javaType="_int"/>
+      <arg column="draw_date" javaType="java.time.LocalDate"/>
+      <arg column="n1" javaType="_int"/>
+      <arg column="n2" javaType="_int"/>
+      <arg column="n3" javaType="_int"/>
+      <arg column="n4" javaType="_int"/>
+      <arg column="n5" javaType="_int"/>
+      <arg column="n6" javaType="_int"/>
+      <arg column="bonus_number" javaType="_int"/>
+      <arg column="first_prize_amount" javaType="java.lang.Long"/>
+      <arg column="first_winner_count" javaType="java.lang.Integer"/>
+    </constructor>
+  </resultMap>
+
+  <insert id="insert" parameterType="com.starter.lotto.draw.LottoDrawRow">
+    INSERT INTO lotto_draw (
+      draw_no, draw_date, n1, n2, n3, n4, n5, n6,
+      bonus_number, first_prize_amount, first_winner_count
+    ) VALUES (
+      #{drawNo}, #{drawDate}, #{n1}, #{n2}, #{n3}, #{n4}, #{n5}, #{n6},
+      #{bonusNumber}, #{firstPrizeAmount}, #{firstWinnerCount}
+    )
+  </insert>
+
+  <update id="update" parameterType="com.starter.lotto.draw.LottoDrawRow">
+    UPDATE lotto_draw
+       SET draw_date = #{drawDate},
+           n1 = #{n1}, n2 = #{n2}, n3 = #{n3},
+           n4 = #{n4}, n5 = #{n5}, n6 = #{n6},
+           bonus_number = #{bonusNumber},
+           first_prize_amount = #{firstPrizeAmount},
+           first_winner_count = #{firstWinnerCount},
+           updated_at = CURRENT_TIMESTAMP
+     WHERE draw_no = #{drawNo}
+  </update>
+
+  <delete id="deleteByDrawNo">
+    DELETE FROM lotto_draw WHERE draw_no = #{drawNo}
+  </delete>
+
+  <select id="findByDrawNo" resultMap="lottoDrawRowMap">
+    SELECT draw_no, draw_date, n1, n2, n3, n4, n5, n6,
+           bonus_number, first_prize_amount, first_winner_count
+      FROM lotto_draw
+     WHERE draw_no = #{drawNo}
+  </select>
+
+  <select id="findAllDesc" resultMap="lottoDrawRowMap">
+    SELECT draw_no, draw_date, n1, n2, n3, n4, n5, n6,
+           bonus_number, first_prize_amount, first_winner_count
+      FROM lotto_draw
+     ORDER BY draw_no DESC
+  </select>
+</mapper>

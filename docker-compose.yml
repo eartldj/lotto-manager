@@ -1,0 +1,23 @@
+services:
+  oracle:
+    image: gvenzl/oracle-free:23-slim
+    container_name: lotto-oracle
+    environment:
+      # 비밀번호는 .env에서만 읽음 (이 파일에 직접 쓰지 않음)
+      ORACLE_PASSWORD: ${ORACLE_PASSWORD}
+      # 앱이 접속할 사용자(FREEPDB1에 생성). 값은 .env에서만 읽음
+      APP_USER: ${DB_USERNAME}
+      APP_USER_PASSWORD: ${DB_PASSWORD}
+    ports:
+      # 로컬 PC에서만 접속하도록 루프백 주소에만 연다
+      - "127.0.0.1:1521:1521"
+    volumes:
+      - oracle-data:/opt/oracle/oradata
+    healthcheck:
+      test: ["CMD", "healthcheck.sh"]
+      interval: 30s
+      timeout: 10s
+      retries: 20
+
+volumes:
+  oracle-data:

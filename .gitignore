@@ -1,0 +1,23 @@
+HELP.md
+.gradle/
+build/
+!gradle/wrapper/gradle-wrapper.jar
+.idea/
+.vscode/
+*.iml
+out/
+*.log
+
+# Tailwind standalone CLI 바이너리 (약 111MB, 저장소에 올리지 않음)
+tools/
+
+# 로컬 확인용 H2 데이터 파일 (local 프로필)
+data/
+
+# 로컬 Claude 설정 (개인 권한 설정)
+.claude/settings.local.json
+
+# 비밀정보
+.env
+.env.*
+!.env.example
